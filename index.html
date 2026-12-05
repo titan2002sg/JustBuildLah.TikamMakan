@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3E3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>TIKAM MAKAN — Spin Your Next Meal!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFE600' stroke='%230D0D0D' stroke-width='6'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34'%3E🎲%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- SCREEN 1: MOOD PICKER -->
+    <section id="screen-mood" class="screen screen-mood active" aria-labelledby="mood-heading">
+      <div class="mood-center-stack">
+        <!-- Custom Neo-Brutalist WordArt Logo -->
+        <header class="brand-header">
+          <div class="wordart-wrap" aria-label="Tikam Makan Singapore">
+            <svg class="brand-wordart" viewBox="0 0 360 116" role="img" aria-label="TIKAM MAKAN Singapore">
+              <!-- Sticker background plates -->
+              <rect x="22" y="12" width="218" height="46" rx="4" fill="#0D0D0D" transform="rotate(-2.5 130 35)" />
+              <rect x="17" y="7" width="218" height="46" rx="4" fill="#FFE600" stroke="#0D0D0D" stroke-width="3.5" transform="rotate(-2.5 130 35)" />
+
+              <rect x="82" y="53" width="252" height="50" rx="4" fill="#0D0D0D" transform="rotate(1.8 208 78)" />
+              <rect x="76" y="47" width="252" height="50" rx="4" fill="#FF3B30" stroke="#0D0D0D" stroke-width="3.5" transform="rotate(1.8 208 78)" />
+
+              <!-- Offset brutalist wordart text -->
+              <g transform="rotate(-2.5 130 35)">
+                <text x="128" y="40" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="33" letter-spacing="2" fill="#0D0D0D">TIKAM</text>
+              </g>
+              <g transform="rotate(1.8 208 78)">
+                <text x="205" y="84" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="36" letter-spacing="2" fill="#0D0D0D">MAKAN</text>
+                <text x="202" y="81" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="36" letter-spacing="2" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="1.5">MAKAN</text>
+              </g>
+
+              <!-- SG Stamp Pill -->
+              <g transform="translate(248, 8) rotate(6)">
+                <rect x="3" y="3" width="90" height="26" rx="3" fill="#0D0D0D" />
+                <rect x="0" y="0" width="90" height="26" rx="3" fill="#22E584" stroke="#0D0D0D" stroke-width="2.5" />
+                <text x="45" y="17" text-anchor="middle" font-family="'Space Mono', monospace" font-size="11.5" font-weight="700" fill="#0D0D0D">SG · 吃什么</text>
+              </g>
+
+              <!-- Brutalist 4-point spark accents -->
+              <path d="M24 78 L28 66 L32 78 L44 82 L32 86 L28 98 L24 86 L12 82 Z" fill="#00D4FF" stroke="#0D0D0D" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="56" cy="96" r="5" fill="#FFE600" stroke="#0D0D0D" stroke-width="2.2" />
+            </svg>
+          </div>
+
+          <h1 id="mood-heading" class="screen-title">HOW ARE YOU FEELING?</h1>
+          <p class="screen-subtitle">Pick a vibe. Let the wheel call today's makan.</p>
+        </header>
+
+        <!-- 6 Custom-Illustrated Neo-Brutalist Mood Cards -->
+        <div class="mood-grid" role="group" aria-label="Choose how you are feeling">
+          <!-- TIRED -->
+          <button type="button" class="mood-btn mood-tired" data-mood="Tired" data-emoji="ZZZ">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <circle cx="30" cy="35" r="22" fill="#0D0D0D" />
+                <circle cx="27" cy="32" r="22" fill="#FFBE55" stroke="#0D0D0D" stroke-width="3" />
+                <!-- Droopy eyelids -->
+                <path d="M15 29 Q20 34 25 29" fill="none" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round" />
+                <path d="M30 29 Q35 34 40 29" fill="none" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round" />
+                <!-- Eye bags -->
+                <path d="M17 34 Q20 36 23 34" fill="none" stroke="#0D0D0D" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M32 34 Q35 36 38 34" fill="none" stroke="#0D0D0D" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Little yawn O mouth -->
+                <ellipse cx="27" cy="43" rx="4.5" ry="5.5" fill="#0D0D0D" />
+                <!-- Brutalist Zzz tag -->
+                <rect x="40" y="6" width="21" height="16" rx="2" fill="#00D4FF" stroke="#0D0D0D" stroke-width="2.5" />
+                <text x="50.5" y="17.5" text-anchor="middle" font-family="'Archivo Black', sans-serif" font-size="9.5" fill="#0D0D0D">ZZZ</text>
+              </svg>
+            </span>
+            <span class="mood-label">TIRED</span>
+          </button>
+
+          <!-- STRESSED -->
+          <button type="button" class="mood-btn mood-stressed" data-mood="Stressed" data-emoji="!!!">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <!-- Jagged burst behind head -->
+                <polygon points="32,3 38,14 51,9 46,21 60,25 49,33 56,45 43,43 32,59 21,43 8,45 15,33 4,25 18,21 13,9 26,14" fill="#FFE600" stroke="#0D0D0D" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="32" cy="34" r="16" fill="#FF4D6D" stroke="#0D0D0D" stroke-width="3" />
+                <!-- Spiral / wide stressed eyes -->
+                <circle cx="26" cy="31" r="4" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="2.2" />
+                <circle cx="26" cy="31" r="1.5" fill="#0D0D0D" />
+                <circle cx="38" cy="31" r="4" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="2.2" />
+                <circle cx="38" cy="31" r="1.5" fill="#0D0D0D" />
+                <!-- Zigzag mouth -->
+                <polyline points="23,42 26,39 29,43 32,39 35,43 38,39 41,42" fill="none" stroke="#0D0D0D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="mood-label">STRESSED</span>
+          </button>
+
+          <!-- HAPPY -->
+          <button type="button" class="mood-btn mood-happy" data-mood="Happy" data-emoji="★">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <circle cx="35" cy="35" r="22" fill="#0D0D0D" />
+                <circle cx="32" cy="32" r="22" fill="#FFE600" stroke="#0D0D0D" stroke-width="3" />
+                <!-- Star eyes -->
+                <path d="M23 21 L24.7 25.3 L29 27 L24.7 28.7 L23 33 L21.3 28.7 L17 27 L21.3 25.3 Z" fill="#0D0D0D" />
+                <path d="M41 21 L42.7 25.3 L47 27 L42.7 28.7 L41 33 L39.3 28.7 L35 27 L39.3 25.3 Z" fill="#0D0D0D" />
+                <!-- Big confident grin -->
+                <path d="M19 36 C22 47 42 47 45 36 Z" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="3" stroke-linejoin="round" />
+                <!-- Rosy pops -->
+                <circle cx="17" cy="34" r="3" fill="#FF3B30" />
+                <circle cx="47" cy="34" r="3" fill="#FF3B30" />
+              </svg>
+            </span>
+            <span class="mood-label">HAPPY</span>
+          </button>
+
+          <!-- BORED -->
+          <button type="button" class="mood-btn mood-bored" data-mood="Bored" data-emoji="meh">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <rect x="13" y="13" width="42" height="42" rx="8" fill="#0D0D0D" />
+                <rect x="10" y="10" width="42" height="42" rx="8" fill="#38BDF8" stroke="#0D0D0D" stroke-width="3" />
+                <!-- Half-lidded deadpan eyes -->
+                <rect x="17" y="23" width="10" height="7" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="2.5" />
+                <line x1="16" y1="24" x2="28" y2="24" stroke="#0D0D0D" stroke-width="3.2" />
+                <circle cx="22" cy="28" r="1.8" fill="#0D0D0D" />
+
+                <rect x="35" y="23" width="10" height="7" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="2.5" />
+                <line x1="34" y1="24" x2="46" y2="24" stroke="#0D0D0D" stroke-width="3.2" />
+                <circle cx="40" cy="28" r="1.8" fill="#0D0D0D" />
+
+                <!-- Flat deadpan mouth -->
+                <line x1="21" y1="40" x2="41" y2="40" stroke="#0D0D0D" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="mood-label">BORED</span>
+          </button>
+
+          <!-- LAZY -->
+          <button type="button" class="mood-btn mood-lazy" data-mood="Lazy" data-emoji="~">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <!-- Melting chill blob -->
+                <path d="M12 40 C10 22 18 14 33 14 C48 14 56 22 54 38 C56 44 59 46 55 51 C49 55 42 50 36 53 C28 56 20 51 14 52 C8 53 9 46 12 40 Z" fill="#0D0D0D" transform="translate(3,3)" />
+                <path d="M12 40 C10 22 18 14 33 14 C48 14 56 22 54 38 C56 44 59 46 55 51 C49 55 42 50 36 53 C28 56 20 51 14 52 C8 53 9 46 12 40 Z" fill="#22E584" stroke="#0D0D0D" stroke-width="3" stroke-linejoin="round" />
+                <!-- Chill closed happy-lazy eyes -->
+                <line x1="21" y1="30" x2="28" y2="30" stroke="#0D0D0D" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="37" y1="30" x2="44" y2="30" stroke="#0D0D0D" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Wavy relaxed smile -->
+                <path d="M24 39 Q32 45 41 38" fill="none" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="mood-label">LAZY</span>
+          </button>
+
+          <!-- ADVENTUROUS -->
+          <button type="button" class="mood-btn mood-adventurous" data-mood="Adventurous" data-emoji="HOT">
+            <span class="mood-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="50" height="50">
+                <!-- Flame aura -->
+                <path d="M32 6 C38 15 49 18 50 32 C51 46 42 56 32 56 C20 56 13 46 14 32 C15 21 23 17 25 10 C27 14 29 14 32 6 Z" fill="#FFE600" stroke="#0D0D0D" stroke-width="3" stroke-linejoin="round" />
+                <!-- Bold chilli body -->
+                <path d="M24 26 C26 20 35 20 38 25 C44 33 41 47 26 52 C22 53 20 50 22 47 C27 42 29 36 24 26 Z" fill="#FF3B30" stroke="#0D0D0D" stroke-width="3" stroke-linejoin="round" />
+                <!-- Cool neo-brutalist shades -->
+                <rect x="20" y="29" width="11" height="7" fill="#0D0D0D" />
+                <rect x="33" y="29" width="11" height="7" fill="#0D0D0D" />
+                <line x1="31" y1="31.5" x2="33" y2="31.5" stroke="#0D0D0D" stroke-width="2.5" />
+                <line x1="22" y1="31.5" x2="26" y2="31.5" stroke="#FFFDF0" stroke-width="1.6" />
+                <line x1="35" y1="31.5" x2="39" y2="31.5" stroke="#FFFDF0" stroke-width="1.6" />
+              </svg>
+            </span>
+            <span class="mood-label">ADVENTUROUS</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1.5: OPTIONAL RECENT CUISINES -->
+    <section id="screen-recent" class="screen screen-recent" aria-labelledby="recent-heading" hidden>
+      <div class="wheel-topbar">
+        <button type="button" id="recent-back-btn" class="pill-btn" aria-label="Back to mood picker">
+          <span aria-hidden="true">←</span>
+          <span id="recent-mood-pill">HAPPY</span>
+        </button>
+
+        <button type="button" id="recent-skip-top-btn" class="ghost-link-btn">
+          SKIP →
+        </button>
+      </div>
+
+      <div class="recent-content">
+        <header class="recent-header">
+          <h2 id="recent-heading" class="screen-title recent-title">EATEN ANY IN THE LAST 3 DAYS?</h2>
+          <p id="recent-subtitle" class="screen-subtitle">
+            Tap any you've had recently and we'll give them the smallest slice.
+          </p>
+        </header>
+
+        <div id="recent-chips" class="cuisine-chips" role="group" aria-label="Cuisines eaten in the last 3 days"></div>
+        <p id="recent-limit-note" class="recent-limit-note" hidden>
+          Leave at least 1 cuisine unticked so the wheel has something to spin!
+        </p>
+      </div>
+
+      <div class="recent-actions">
+        <button type="button" id="recent-continue-btn" class="primary-btn">
+          GO TO WHEEL
+        </button>
+        <button type="button" id="recent-skip-btn" class="secondary-btn">
+          Skip this step
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: BIG NEO-BRUTALIST SPINNING WHEEL -->
+    <section id="screen-wheel" class="screen screen-wheel" aria-label="Spin the cuisine wheel" hidden>
+      <div class="wheel-topbar">
+        <button type="button" id="change-mood-btn" class="pill-btn" aria-label="Change mood">
+          <span aria-hidden="true">←</span>
+          <span id="selected-mood-pill">HAPPY</span>
+        </button>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="location-pill-btn"
+            class="pill-btn pill-btn-compact"
+            title="Set or change your location"
+          >
+            <span aria-hidden="true">📍</span>
+            <span id="location-pill-text">Set area</span>
+          </button>
+
+          <button
+            type="button"
+            id="sound-toggle-btn"
+            class="icon-btn"
+            aria-label="Toggle sound effects"
+            aria-pressed="true"
+            title="Sound On/Off"
+          >
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Weather + Pure Chaos + Tilt Explanation Strip -->
+      <div class="tilt-strip">
+        <div class="tilt-controls">
+          <div id="weather-badge" class="weather-badge">
+            <span id="weather-icon" aria-hidden="true">🌤️</span>
+            <span id="weather-text">Checking SG weather...</span>
+          </div>
+
+          <div id="weather-fallback" class="weather-fallback" role="group" aria-label="Pick current weather" hidden>
+            <button type="button" id="weather-sunny-btn" class="weather-choice-btn is-selected" data-weather="Sunny">
+              SUNNY
+            </button>
+            <button type="button" id="weather-rainy-btn" class="weather-choice-btn" data-weather="Rainy">
+              RAINY
+            </button>
+          </div>
+
+          <label class="chaos-toggle" for="pure-chaos-checkbox">
+            <input type="checkbox" id="pure-chaos-checkbox" />
+            <span class="chaos-switch" aria-hidden="true"></span>
+            <span class="chaos-label">PURE CHAOS</span>
+          </label>
+        </div>
+
+        <p id="tilt-explanation" class="tilt-explanation" aria-live="polite">
+          Adjusting slices for your mood &amp; Singapore weather...
+        </p>
+      </div>
+
+      <!-- Live Suspense Ticker Bar -->
+      <div id="wheel-ticker" class="wheel-ticker" aria-live="off">
+        <span class="ticker-tag">NOW ON POINTER</span>
+        <span id="ticker-value" class="ticker-value">FLICK OR TAP SPIN!</span>
+      </div>
+
+      <!-- BIG SHOWPIECE NEO-BRUTALIST WHEEL -->
+      <div class="wheel-hero">
+        <div class="wheel-stage">
+          <!-- Oversized Mechanical Clapper Pointer -->
+          <div id="wheel-pointer" class="wheel-pointer" aria-hidden="true">
+            <svg viewBox="0 0 64 72" width="52" height="58">
+              <!-- Riveted bracket + bold arrow clapper -->
+              <rect x="16" y="4" width="32" height="16" rx="3" fill="#0D0D0D" />
+              <path d="M35 68 L15 24 L55 24 Z" fill="#0D0D0D" />
+              <path d="M32 64 L12 20 L52 20 Z" fill="#FF3B30" stroke="#0D0D0D" stroke-width="4" stroke-linejoin="round" />
+              <rect x="14" y="2" width="36" height="16" rx="3" fill="#FFE600" stroke="#0D0D0D" stroke-width="3.5" />
+              <circle cx="23" cy="10" r="2.5" fill="#0D0D0D" />
+              <circle cx="41" cy="10" r="2.5" fill="#0D0D0D" />
+              <circle cx="32" cy="30" r="5" fill="#FFFDF0" stroke="#0D0D0D" stroke-width="3" />
+            </svg>
+          </div>
+
+          <div id="wheel-frame" class="wheel-frame">
+            <svg id="wheel-svg" viewBox="0 0 460 460" role="img" aria-label="Spinning wheel with 12 cuisines. Drag or flick to spin.">
+              <!-- Heavy Neo-Brutalist Marquee Outer Bezel -->
+              <circle cx="230" cy="230" r="226" fill="#0D0D0D" />
+              <circle cx="230" cy="230" r="218" fill="#1D1D1D" stroke="#0D0D0D" stroke-width="3" />
+
+              <!-- Chasing Marquee Bulbs populated by app.js -->
+              <g id="wheel-bulbs"></g>
+
+              <!-- Rotating Slices Group -->
+              <g id="wheel-rotor"></g>
+
+              <!-- Bold Neo-Brutalist Center Hub Button -->
+              <g id="wheel-hub" class="wheel-hub" role="button" aria-label="Spin the wheel">
+                <circle cx="233" cy="233" r="42" fill="#0D0D0D" />
+                <circle cx="230" cy="230" r="41" fill="#FFE600" stroke="#0D0D0D" stroke-width="4" />
+                <circle cx="230" cy="230" r="33" fill="none" stroke="#0D0D0D" stroke-width="2" stroke-dasharray="4 3" />
+                <text
+                  x="230"
+                  y="227"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="'Archivo Black', sans-serif"
+                  font-size="14"
+                  letter-spacing="0.5"
+                  fill="#0D0D0D"
+                >TIKAM</text>
+                <text
+                  x="230"
+                  y="243"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="'Space Mono', monospace"
+                  font-size="9.5"
+                  font-weight="700"
+                  fill="#FF3B30"
+                >SPIN!</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Area / Postal Code Box -->
+      <div id="manual-location-card" class="info-card info-card-cyan" hidden>
+        <p id="manual-location-prompt" class="info-card-title">
+          Location wasn't shared — type a Singapore area or postal code:
+        </p>
+        <form id="manual-location-form" class="inline-form" novalidate>
+          <input
+            type="text"
+            id="manual-location-input"
+            class="text-input"
+            placeholder="e.g. Tampines, Bugis, or 529510"
+            autocomplete="postal-code"
+            enterkeyhint="done"
+            aria-label="Singapore area or postal code"
+          />
+          <button type="submit" id="manual-location-submit" class="secondary-btn">
+            Save this area
+          </button>
+        </form>
+        <p id="manual-location-error" class="form-error" hidden></p>
+      </div>
+
+      <!-- One-Time Gemini API Key Setup Card -->
+      <div id="api-key-card" class="info-card info-card-yellow" hidden>
+        <p class="info-card-title">🔑 Connect Gemini (1-time setup)</p>
+        <p id="api-key-help" class="info-card-sub">
+          Paste your Gemini API key once so Tikam Makan can weight the wheel and suggest 3 dishes.
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-link">Get a free key ↗</a>
+        </p>
+        <form id="api-key-form" class="inline-form" novalidate>
+          <input
+            type="password"
+            id="api-key-input"
+            class="text-input"
+            placeholder="Paste your Gemini API key..."
+            autocomplete="off"
+            aria-label="Gemini API key"
+          />
+          <button type="submit" id="api-key-submit" class="secondary-btn">
+            Save key
+          </button>
+        </form>
+        <p id="api-key-feedback" class="form-error" hidden></p>
+      </div>
+
+      <!-- Main Wheel Action -->
+      <div class="action-zone">
+        <button type="button" id="spin-btn" class="primary-btn spin-btn">
+          SPIN THE WHEEL
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-UP RESULT BOTTOM CARD -->
+  <div id="result-backdrop" class="result-backdrop" hidden></div>
+  <section
+    id="result-sheet"
+    class="result-sheet"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="result-cuisine"
+    hidden
+  >
+    <div class="sheet-handle-row">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" id="close-sheet-btn" class="sheet-close-btn" aria-label="Hide result card">✕</button>
+    </div>
+
+    <div id="result-box" class="result-hero" aria-live="polite">
+      <p id="result-kicker" class="result-kicker">THE WHEEL HAS SPOKEN</p>
+      <div id="result-badge" class="result-badge">🇸🇬 娘惹</div>
+      <h2 id="result-cuisine" class="result-cuisine">PERANAKAN</h2>
+      <p id="result-idea" class="result-idea"></p>
+    </div>
+
+    <!-- 3 Mood-Matched Dishes -->
+    <div id="after-spin-section" class="after-spin-section" aria-live="polite">
+      <h3 id="dishes-heading" class="section-heading">3 DISHES TO TRY</h3>
+
+      <div id="dishes-loading" class="state-card" hidden>
+        <div class="spinner-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p id="dishes-loading-text" class="state-text">
+          Picking 3 dishes for your mood...
+        </p>
+      </div>
+
+      <div id="dishes-list" class="dishes-list" hidden></div>
+
+      <div id="dishes-error" class="state-card" hidden>
+        <p id="dishes-error-text" class="state-text"></p>
+      </div>
+
+      <!-- Primary CTA in Result Sheet -->
+      <a
+        id="find-near-me-btn"
+        class="primary-btn find-maps-btn"
+        href="https://www.google.com/maps"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        FIND FOOD NEAR ME
+      </a>
+      <p id="maps-location-hint" class="maps-location-hint"></p>
+
+      <!-- Quieter Secondary Actions -->
+      <div class="sheet-secondary-row">
+        <button type="button" id="sheet-spin-again-btn" class="secondary-btn">
+          Spin again
+        </button>
+        <button type="button" id="share-btn" class="secondary-btn">
+          Share
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
